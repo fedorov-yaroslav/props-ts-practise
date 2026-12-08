@@ -1,18 +1,23 @@
+import { useState } from "react";
 import "./App.css";
-import { Badge } from "./components/Badge";
-import { Card } from './components/Card'
+import { ControlButton } from "./components/ControlButton";
 
 function App() {
+  const [count, setCount] = useState(1);
+
   return (
     <div>
-      <Badge text="Оплачено" variant="success" />
-      <Badge text="Ожидает" variant="warning" />
-      <Badge text="Черновик" />
-
-      <Card title='Статус заказа'>
-        <p>Заказ №4092 передан курьеру</p>
-        <Badge text='Оплачено' variant='success' />
-      </Card>
+      <ControlButton
+        text="Громче"
+        changeCount={() => setCount(count + 1)}
+        isDisabled={count === 10}
+      />
+      <span style={{ margin: "0 12px", fontWeight: "bold" }}>{count}</span>
+      <ControlButton
+        text="Тише"
+        changeCount={() => setCount(count - 1)}
+        isDisabled={count === 0}
+      />
     </div>
   );
 }
