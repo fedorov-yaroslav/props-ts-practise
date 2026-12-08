@@ -1,22 +1,20 @@
-import { useState } from "react";
 import "./App.css";
-import { ControlButton } from "./components/ControlButton";
+import { useState } from "react";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 function App() {
-  const [count, setCount] = useState(1);
-
+  const [isDarkTheme, setIsDarkTheme] = useState(false);
   return (
-    <div>
-      <ControlButton
-        text="Громче"
-        changeCount={() => setCount(count + 1)}
-        isDisabled={count === 10}
-      />
-      <span style={{ margin: "0 12px", fontWeight: "bold" }}>{count}</span>
-      <ControlButton
-        text="Тише"
-        changeCount={() => setCount(count - 1)}
-        isDisabled={count === 0}
+    <div
+      style={{
+        background: isDarkTheme ? "#222" : "#fff",
+        color: isDarkTheme ? "white" : "black",
+      }}
+    >
+      <h1>Текущая тема: {isDarkTheme ? "Темная" : "Светлая"}</h1>
+      <ThemeToggle
+        text={isDarkTheme ? "Включить светлую" : "Включить темную"}
+        onToggle={() => setIsDarkTheme(!isDarkTheme)}
       />
     </div>
   );
