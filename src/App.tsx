@@ -1,9 +1,10 @@
 import "./App.css";
 import { useState } from "react";
-import { ThemeToggle } from "./components/ThemeToggle";
+import { ToggleButton } from "./components/ToggleButton";
 
 function App() {
   const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   return (
     <div
       style={{
@@ -12,9 +13,17 @@ function App() {
       }}
     >
       <h1>Текущая тема: {isDarkTheme ? "Темная" : "Светлая"}</h1>
-      <ThemeToggle
+      <ToggleButton
         text={isDarkTheme ? "Включить светлую" : "Включить темную"}
         onToggle={() => setIsDarkTheme(!isDarkTheme)}
+      />
+      <input
+        type={isPasswordVisible ? "text" : "password"}
+        value="qwerty12345678"
+      />
+      <ToggleButton
+        text={isPasswordVisible ? "Скрыть пароль" : "Показать пароль"}
+        onToggle={() => setIsPasswordVisible(!isPasswordVisible)}
       />
     </div>
   );
