@@ -1,32 +1,25 @@
-import "./App.css";
-import { useState } from "react";
-import { ToggleButton } from "./components/ToggleButton";
+import { UserProfileCard } from "./components/UserProfileCard";
 
 function App() {
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   return (
-    <div
-      style={{
-        background: isDarkTheme ? "#222" : "#fff",
-        color: isDarkTheme ? "white" : "black",
-      }}
-    >
-      <h1>Текущая тема: {isDarkTheme ? "Темная" : "Светлая"}</h1>
-      <ToggleButton
-        text={isDarkTheme ? "Включить светлую" : "Включить темную"}
-        onToggle={() => setIsDarkTheme(!isDarkTheme)}
+    <div>
+      <UserProfileCard
+        name="Евлампий"
+        email="fghgfdrt4y@seff.com"
+        avatarUrl="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2M-xJuujffUCzzkDZOPfaVjaP2T088e--4D1Hr6dsLIhElHUSQpHxNfCY&s=10"
+        role="user"
+        isOnline
+        age={24}
+        bio="Занимаюсь программирование, ux/ui-дизайном, рисую, хожу на концерты, изучаю японский"
       />
-      <input
-        type={isPasswordVisible ? "text" : "password"}
-        value="qwerty12345678"
-      />
-      <ToggleButton
-        text={isPasswordVisible ? "Скрыть пароль" : "Показать пароль"}
-        onToggle={() => setIsPasswordVisible(!isPasswordVisible)}
+      <UserProfileCard
+        name="Ярослав"
+        email="fff@fdf.er"
+        role="guest"
+        isOnline={false}
+        age={24}
       />
     </div>
   );
 }
-
 export default App;
