@@ -6,6 +6,7 @@ interface UserProfileCardProps {
   isOnline: boolean;
   bio?: string;
   age?: number;
+  skills?: string[];
 }
 
 export const UserProfileCard = ({
@@ -16,6 +17,7 @@ export const UserProfileCard = ({
   isOnline,
   bio,
   age,
+  skills,
 }: UserProfileCardProps) => {
   const displayRoleColor = (role: "admin" | "user" | "guest") => {
     if (role === "admin") {
@@ -28,7 +30,7 @@ export const UserProfileCard = ({
   };
 
   return (
-    <div style={{border: '1px solid black', padding:'1rem', width: '400px'}}>
+    <div style={{ border: "1px solid black", padding: "1rem", width: "400px" }}>
       <img
         src={avatarUrl}
         alt="avatar"
@@ -43,6 +45,13 @@ export const UserProfileCard = ({
       <p style={{ color: displayRoleColor(role) }}>{role}</p>
       {isOnline && "🟢"}
       {bio && <p>{bio}</p>}
+      {skills && skills.length > 0 && (
+        <ul>
+          {skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
