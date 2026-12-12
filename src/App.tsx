@@ -1,27 +1,28 @@
-// import { UserProfileCard } from "./components/UserProfileCard";
-import { ItemList } from './components/ItemList';
+import { type Product } from "./components/ProductCard";
+import { ProductCard } from "./components/ProductCard";
 
 function App() {
+  const firstProduct: Product = {
+    title: "Air Jordan 1 «Shattered Backboard»",
+    id: 1,
+    price: 35000,
+    status: "in_stock",
+    sizes: [44],
+  };
+
+  const secondProduct: Product = {
+    title: "New Balance 990v3",
+    id: 2,
+    price: 28000,
+    status: "out_of_stock",
+    discountPercent: 20,
+    sizes: [40, 41, 42, 43, 44, 45],
+  };
+
   return (
     <div>
-      {/* <UserProfileCard
-        name="Евлампий"
-        email="fghgfdrt4y@seff.com"
-        avatarUrl="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2M-xJuujffUCzzkDZOPfaVjaP2T088e--4D1Hr6dsLIhElHUSQpHxNfCY&s=10"
-        role="user"
-        isOnline
-        age={24}
-        bio="Занимаюсь программирование, ux/ui-дизайном, рисую, хожу на концерты, изучаю японский"
-        skills={["React", "TypeScript", "Figma", "Японский"]}
-      />
-      <UserProfileCard
-        name="Ярослав"
-        email="fff@fdf.er"
-        role="guest"
-        isOnline={false}
-        age={24}
-      /> */}
-      <ItemList />
+      <ProductCard product={firstProduct} />
+      <ProductCard product={secondProduct}/>
     </div>
   );
 }
