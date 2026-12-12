@@ -2,6 +2,10 @@ import { type Product } from "./components/ProductCard";
 import { ProductCard } from "./components/ProductCard";
 
 function App() {
+  const handleAddToCart = (item: Product) => {
+    alert(`Товар "${item.title}" добавлен в корзину`);
+  };
+
   const firstProduct: Product = {
     title: "Air Jordan 1 «Shattered Backboard»",
     id: 1,
@@ -21,8 +25,8 @@ function App() {
 
   return (
     <div>
-      <ProductCard product={firstProduct} />
-      <ProductCard product={secondProduct}/>
+      <ProductCard product={firstProduct} onAddToCart={handleAddToCart} />
+      <ProductCard product={secondProduct} onAddToCart={handleAddToCart} />
     </div>
   );
 }

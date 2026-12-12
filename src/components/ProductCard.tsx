@@ -1,6 +1,6 @@
 interface ProductCardProps {
   product: Product;
-	onAddToCart: (product: Product) => void;
+	onAddToCart?: (product: Product) => void;
 }
 
 export interface Product {
@@ -12,7 +12,7 @@ export interface Product {
   sizes: number[];
 }
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({ product, onAddToCart }: ProductCardProps) => {
   return (
     <div style={{ border: "1px solid black", padding: "12px", width: "350px" }}>
       <h2>{product.title}</h2>
@@ -30,6 +30,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       <button
         disabled={product.status === "out_of_stock"}
         style={{ margin: "4px 8px" }}
+				onClick={() => onAddToCart?.(product)}
       >
         Купить
       </button>
