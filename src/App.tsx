@@ -1,33 +1,35 @@
-import { type Product } from "./components/ProductCard";
-import { ProductCard } from "./components/ProductCard";
+import { MuteControls } from "./components/MuteControls";
+import { useState } from "react";
+import { VolumeButtons } from "./components/VolumeButtons";
 
 function App() {
-  const handleAddToCart = (item: Product) => {
-    alert(`Товар "${item.title}" добавлен в корзину`);
+  const [count, setCount] = useState(50);
+
+  const changeCount = (delta: number) => {
+    if (delta + count >= 100) {
+      setCount(100);
+    } else if (delta + count <= 0) {
+      setCount(0);
+    } else {
+      setCount(delta + count);
+    }
   };
 
-  const firstProduct: Product = {
-    title: "Air Jordan 1 «Shattered Backboard»",
-    id: 1,
-    price: 35000,
-    status: "in_stock",
-    sizes: [44],
+  const onMute = () => {
+    setCount(0);
   };
 
-  const secondProduct: Product = {
-    title: "New Balance 990v3",
-    id: 2,
-    price: 28000,
-    status: "out_of_stock",
-    discountPercent: 20,
-    sizes: [40, 41, 42, 43, 44, 45],
+  const onReset = () => {
+    setCount(50);
   };
 
   return (
     <div>
-      <ProductCard product={firstProduct} onAddToCart={handleAddToCart} />
-      <ProductCard product={secondProduct} onAddToCart={handleAddToCart} />
+      <input type="number" value={count} readOnly />
+      <MuteControls onMute={onMute} onReset={onReset} />
+      <VolumeButtons onStep={changeCount} onSetPreset={setCount} />
     </div>
   );
 }
+
 export default App;
